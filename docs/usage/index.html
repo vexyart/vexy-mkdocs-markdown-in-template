@@ -904,11 +904,11 @@ so nested lists and admonition bodies still work:</p>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Mixed tabs and spaces</p>
+</div>
 <p>The dedent step uses Python's <code>textwrap.dedent</code>. It treats a tab and spaces
 as different characters, so a block that mixes them may keep its
 indentation and render as a code block. Use spaces in templates that
 contain Markdown blocks.</p>
-</div>
 <h2 id="jinja2-inside-the-block">Jinja2 inside the block<a class="headerlink" href="#jinja2-inside-the-block" title="Permanent link">&para;</a></h2>
 <p>Because Jinja2 renders the body before conversion, you can build Markdown from
 template data:</p>

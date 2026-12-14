@@ -897,18 +897,20 @@
 extension for it. The plugin is not active.</p>
 <p><strong>Fix:</strong></p>
 <ol>
-<li>Check that <code>markdown-in-template</code> is in the <code>plugins</code> list of the
-   <code>mkdocs.yml</code> you are building, and that it does not have <code>enabled: false</code>.</li>
+<li>
+<p>Check that <code>markdown-in-template</code> is in the <code>plugins</code> list of the
+   <code>mkdocs.yml</code> you are building, and that it does not have <code>enabled: false</code>.</p>
+</li>
 <li>
 <p>Check that the package is installed in the Python environment that runs
    <code>mkdocs</code>:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mkdocs_markdown_in_template_plugin"</span>
 </code></pre></div>
 <p>If you build with <code>uvx</code> or <code>pipx</code>, the package must be added to that
-tool's environment, for example with
-<code>uvx --from mkdocs --with vexy-mkdocs-markdown-in-template mkdocs build</code>.</p>
-</li>
-</ol>
+   tool's environment, for example with
+   <code>uvx --from mkdocs --with vexy-mkdocs-markdown-in-template mkdocs build</code>.</p>
 <h2 id="jinja-was-looking-for-the-following-tags-mdend">"Jinja was looking for the following tags: 'mdend'"<a class="headerlink" href="#jinja-was-looking-for-the-following-tags-mdend" title="Permanent link">&para;</a></h2>
 <p>The build stops with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>jinja2.exceptions.TemplateSyntaxError: Unexpected end of template. Jinja was looking for the following tags: 'mdend'. The innermost block that needs to be closed is 'md'.

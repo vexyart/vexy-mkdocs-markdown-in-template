@@ -841,26 +841,42 @@ and 1.6.x.</p>
 <p>The distribution name is <code>vexy-mkdocs-markdown-in-template</code>. The import name
 is <code>mkdocs_markdown_in_template_plugin</code>. The plugin name you use in
 <code>mkdocs.yml</code> is <code>markdown-in-template</code>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">pip</label><label for="__tabbed_1_2">uv</label><label for="__tabbed_1_3">From GitHub</label><label for="__tabbed_1_4">One-off build with uvx</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">pip</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>vexy-mkdocs-markdown-in-template
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>```bash
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pip install vexy-mkdocs-markdown-in-template
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uv</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>add<span class="w"> </span>vexy-mkdocs-markdown-in-template
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>```bash
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv add vexy-mkdocs-markdown-in-template
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:1"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">From GitHub</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"git+https://github.com/vexyart/vexy-mkdocs-markdown-in-template"</span>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>```bash
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pip install "git+https://github.com/vexyart/vexy-mkdocs-markdown-in-template"
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:1"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">One-off build with uvx</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uvx<span class="w"> </span>--from<span class="w"> </span>mkdocs<span class="w"> </span>--with<span class="w"> </span>vexy-mkdocs-markdown-in-template<span class="w"> </span>mkdocs<span class="w"> </span>build
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>```bash
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>uvx --from mkdocs --with vexy-mkdocs-markdown-in-template mkdocs build
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>```
 </code></pre></div>
-</div>
-</div>
-</div>
 <p>If you install from a local clone, use an editable install so that code changes
 take effect without reinstalling:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-mkdocs-markdown-in-template
@@ -869,21 +885,19 @@ take effect without reinstalling:</p>
 </code></pre></div>
 <h2 id="check-the-installation">Check the installation<a class="headerlink" href="#check-the-installation" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Print the package version:</p>
+<li>Print the package version:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mkdocs_markdown_in_template_plugin as m; print(m.__version__)"</span>
 </code></pre></div>
 <p>The version comes from the Git tag through <code>hatch-vcs</code>, for example <code>1.0.5</code>.
-An editable install made before the version file was generated prints
-<code>0.0.0+local</code>.</p>
-</li>
-<li>
-<p>Confirm that MkDocs can see the plugin entry point:</p>
+   An editable install made before the version file was generated prints
+   <code>0.0.0+local</code>.</p>
+<ol>
+<li>Confirm that MkDocs can see the plugin entry point:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from importlib.metadata import entry_points; print([e.name for e in entry_points(group='mkdocs.plugins')])"</span>
 </code></pre></div>
 <p>The list contains <code>markdown-in-template</code>.</p>
-</li>
-</ol>
 <h2 id="enable-the-plugin">Enable the plugin<a class="headerlink" href="#enable-the-plugin" title="Permanent link">&para;</a></h2>
 <p>Add the plugin to the <code>plugins</code> list in <code>mkdocs.yml</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">plugins</span><span class="p">:</span>
@@ -892,9 +906,9 @@ An editable install made before the version file was generated prints
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Keep the search plugin</p>
+</div>
 <p>When you define <code>plugins</code> in <code>mkdocs.yml</code>, MkDocs no longer adds the
 default <code>search</code> plugin for you. List <code>search</code> again if you want site search.</p>
-</div>
 <p>The plugin has no options. See <a href="../configuration/">Configuration</a> for the
 settings that do change how template Markdown renders.</p>
 <h2 id="uninstall">Uninstall<a class="headerlink" href="#uninstall" title="Permanent link">&para;</a></h2>

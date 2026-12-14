@@ -957,21 +957,19 @@ build the documentation and the package, and make a release.</p>
 <p>Prerequisites: Git, Python 3.12 or later, and optionally
 <a href="https://docs.astral.sh/uv/">uv</a>.</p>
 <ol>
-<li>
-<p>Clone the repository with its tags. <code>hatch-vcs</code> needs the tags to compute
-   the version.</p>
+<li>Clone the repository with its tags. <code>hatch-vcs</code> needs the tags to compute
+   the version.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-mkdocs-markdown-in-template
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-mkdocs-markdown-in-template
 </code></pre></div>
-</li>
-<li>
-<p>Install the package in editable mode with the <code>dev</code> extra:</p>
+<ol>
+<li>Install the package in editable mode with the <code>dev</code> extra:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </code></pre></div>
 <p>The <code>dev</code> extra installs <code>pytest</code>, <code>pytest-cov</code>, <code>ruff</code>, <code>mypy</code> and
-<code>types-Markdown</code>.</p>
-</li>
-</ol>
+   <code>types-Markdown</code>.</p>
 <h2 id="run-the-checks">Run the checks<a class="headerlink" href="#run-the-checks" title="Permanent link">&para;</a></h2>
 <p>These are the same commands that <code>.github/workflows/ci.yml</code> runs.</p>
 <table>
@@ -1027,18 +1025,16 @@ the MaterialX theme. <code>src_docs/build.sh</code> runs both through <code>uvx<
 versions, and installs this repository with <code>--with ..</code> so that the site's own
 template override uses the current plugin code.</p>
 <ol>
-<li>
-<p>Build into <code>docs/</code>:</p>
+<li>Build into <code>docs/</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>src_docs/build.sh
 </code></pre></div>
 <p>The build runs in strict mode, so any warning stops it.</p>
-</li>
-<li>
-<p>Or start a live preview at <code>http://127.0.0.1:8000</code>:</p>
+<ol>
+<li>Or start a live preview at <code>http://127.0.0.1:8000</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>src_docs/build.sh<span class="w"> </span>serve
 </code></pre></div>
-</li>
-</ol>
 <p>Edit the pages in <code>src_docs/md/</code>, never the HTML in <code>docs/</code>. On every push to
 <code>main</code> that changes <code>src_docs/</code>, the <code>Docs</code> workflow rebuilds <code>docs/</code> and
 commits the result.</p>
@@ -1061,14 +1057,18 @@ in <code>pyproject.toml</code>. At build time, <code>hatch-vcs</code> writes
 <h2 id="release">Release<a class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
 <p>Releases go to PyPI as <code>vexy-mkdocs-markdown-in-template</code>.</p>
 <ol>
-<li>Add the changes to <code>CHANGELOG.md</code>.</li>
-<li>Set a PyPI token for uv, for example in <code>UV_PUBLISH_TOKEN</code>.</li>
+<li>
+<p>Add the changes to <code>CHANGELOG.md</code>.</p>
+</li>
+<li>
+<p>Set a PyPI token for uv, for example in <code>UV_PUBLISH_TOKEN</code>.</p>
+</li>
 <li>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./publish.sh
-</code></pre></div>
 </li>
 </ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./publish.sh
+</code></pre></div>
 <p><code>publish.sh</code> runs <code>uvx gitnextver</code>, which commits pending changes, creates the
 next <code>vX.Y.Z</code> tag and pushes it. The script then checks that <code>HEAD</code> carries a
 <code>vX.Y.Z</code> tag, builds the package with <code>./build.sh package</code>, and uploads <code>dist/*</code>
