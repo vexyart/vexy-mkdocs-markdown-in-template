@@ -82,11 +82,11 @@ markdown_extensions:
 
 1. Build the site:
 
-    ```bash
-    mkdocs build
-    ```
+   ```bash
+   mkdocs build
+   ```
 
-2. Open `site/index.html` in a browser.
+1. Open `site/index.html` in a browser.
 
 Every page now starts with a "Draft" info box that contains the site name and a
 link. In the HTML source, the box is a `<div class="admonition info">` element,

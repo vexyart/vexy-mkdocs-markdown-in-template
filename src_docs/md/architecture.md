@@ -6,10 +6,10 @@ each class acts.
 
 ## The two classes
 
-| Class | Base class | Job |
-|---|---|---|
+| Class                      | Base class                  | Job                                                                                 |
+| -------------------------- | --------------------------- | ----------------------------------------------------------------------------------- |
 | `MarkdownInTemplatePlugin` | `mkdocs.plugins.BasePlugin` | Hooks into the MkDocs build and adds the Jinja2 extension to the theme environment. |
-| `MarkdownJinjaExtension` | `jinja2.ext.Extension` | Defines the `md` tag, captures the block body and converts it to HTML. |
+| `MarkdownJinjaExtension`   | `jinja2.ext.Extension`      | Defines the `md` tag, captures the block body and converts it to HTML.              |
 
 MkDocs finds the plugin class through the entry point declared in
 `pyproject.toml`:
@@ -66,9 +66,9 @@ effect of the design, not a supported interface.
 `parse()` method when it meets `{% md %}`. The method:
 
 1. Reads the `md` token and remembers its line number.
-2. Parses everything up to `{% mdend %}` as normal template content, with
+1. Parses everything up to `{% mdend %}` as normal template content, with
    `parser.parse_statements(("name:mdend",), drop_needle=True)`.
-3. Returns a `CallBlock` node that calls `_render_markdown` with the parsed body.
+1. Returns a `CallBlock` node that calls `_render_markdown` with the parsed body.
 
 Since the body is parsed as template content, it may contain any Jinja2
 statements and expressions. They run when the template renders.
@@ -79,9 +79,9 @@ At render time, Jinja2 calls `_render_markdown(caller)`. `caller()` renders the
 body and returns its text. Then:
 
 1. `_dedent()` calls `textwrap.dedent(text.strip("\n"))`.
-2. `self.markdowner.reset()` clears per-document state such as footnotes and
+1. `self.markdowner.reset()` clears per-document state such as footnotes and
    reference definitions.
-3. `self.markdowner.convert(text)` returns the HTML.
+1. `self.markdowner.convert(text)` returns the HTML.
 
 The returned string replaces the block in the template output.
 

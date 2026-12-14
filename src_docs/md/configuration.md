@@ -58,10 +58,10 @@ conversion then happens while each template renders. By the time other plugins s
 Template Markdown is converted with the extensions in `markdown_extensions` and
 their settings. The plugin reads both values from the MkDocs configuration:
 
-| MkDocs config value | What the plugin uses it for |
-|---|---|
+| MkDocs config value   | What the plugin uses it for                                          |
+| --------------------- | -------------------------------------------------------------------- |
 | `markdown_extensions` | The list of extensions passed to `markdown.Markdown(extensions=...)` |
-| `mdx_configs` | The per-extension settings passed as `extension_configs=...` |
+| `mdx_configs`         | The per-extension settings passed as `extension_configs=...`         |
 
 `mdx_configs` is not a key you write. MkDocs builds it from the settings you put
 under each extension in `markdown_extensions`.

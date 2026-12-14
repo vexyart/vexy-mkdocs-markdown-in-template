@@ -29,12 +29,12 @@ For each block, at the moment the template renders, the plugin does this:
 
 1. **Jinja2 renders the body.** Variables, filters, `{% if %}` tests and loops
    inside the block run first. The plugin receives plain text.
-2. **The text is dedented.** Blank lines at the start and end are removed, and
+1. **The text is dedented.** Blank lines at the start and end are removed, and
    the indentation common to all lines is stripped.
-3. **The Markdown converter is reset.** State from the previous block, such as
+1. **The Markdown converter is reset.** State from the previous block, such as
    footnotes and reference links, is cleared.
-4. **The text is converted to HTML** with the site's Markdown extensions.
-5. **The HTML replaces the block** in the template output.
+1. **The text is converted to HTML** with the site's Markdown extensions.
+1. **The HTML replaces the block** in the template output.
 
 Follow one block through these steps. The template contains:
 
@@ -77,10 +77,10 @@ so nested lists and admonition bodies still work:
 ```
 
 !!! warning "Mixed tabs and spaces"
-    The dedent step uses Python's `textwrap.dedent`. It treats a tab and spaces
-    as different characters, so a block that mixes them may keep its
-    indentation and render as a code block. Use spaces in templates that
-    contain Markdown blocks.
+The dedent step uses Python's `textwrap.dedent`. It treats a tab and spaces
+as different characters, so a block that mixes them may keep its
+indentation and render as a code block. Use spaces in templates that
+contain Markdown blocks.
 
 ## Jinja2 inside the block
 

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+
 - Documentation moved from Jekyll (`docs/index.md`, `docs/_config.yml`) to a
   ProperDocs + MaterialX site: sources in `src_docs/md/` (11 pages), config in
   `src_docs/mkdocs.yml`, built into `docs/` by `src_docs/build.sh` and published
@@ -13,12 +14,14 @@
 - `release.yml` publishes with `skip-existing: true`.
 
 ### Added
+
 - `.github/workflows/docs.yml` rebuilds `docs/` on pushes to `main`.
 - `Documentation` URL in the package metadata.
 
 ## [1.0.5]
 
 ### Added
+
 - Test suite (`tests/test_plugin.py`): unit tests for dedent/reset/config plus a
   full `mkdocs build` integration test that renders `{% md %}` in a theme partial.
 - GitHub Actions: `ci.yml` (pytest on Python 3.12/3.13 × Linux/Windows, an MkDocs
@@ -29,16 +32,19 @@
 - `mypy` + `types-Markdown` dev dependencies; pytest and mypy tool config.
 
 ### Fixed
+
 - The shared `markdown.Markdown` instance is now reset between blocks, so
   footnotes and references no longer leak from one `{% md %}` block into the next.
 
 ### Changed
+
 - Added type hints and docstrings throughout `plugin.py`; dropped the unused
   `enabled`/`dirs` attributes.
 
 ## [1.0.1]
 
 ### Changed
+
 - Renamed PyPI distribution to `vexy-mkdocs-markdown-in-template`.
 - Added a `pyproject.toml` (hatchling + hatch-vcs, VCS-derived version in
   `mkdocs_markdown_in_template_plugin/__version__.py`, gitignored); `requires-python = ">=3.12"`.
@@ -46,9 +52,11 @@
 - Repo URLs moved to the `vexyart` org.
 
 ### Removed
+
 - `setup.py`, `requirements.txt`.
 
 ### Added
+
 - `build.sh` / `publish.sh` convention scripts.
 
 ## 2026-10-18: documentation plugins

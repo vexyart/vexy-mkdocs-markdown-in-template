@@ -29,50 +29,54 @@ made before the first build, `__version__` is `"0.0.0+local"`.
 The MkDocs plugin, registered under the name `markdown-in-template`.
 
 `config_scheme = ()`
-:   The plugin has no configuration options.
+: The plugin has no configuration options.
 
 `on_env(env, config, files) -> Environment`
-:   MkDocs event handler. Stores `config.get("markdown_extensions", [])` and
-    `config.get("mdx_configs", {})` in `env.globals`, calls
-    `env.add_extension(MarkdownJinjaExtension)`, and returns the same `env`
-    object.
+: MkDocs event handler. Stores `config.get("markdown_extensions", [])` and
+`config.get("mdx_configs", {})` in `env.globals`, calls
+`env.add_extension(MarkdownJinjaExtension)`, and returns the same `env`
+object.
 
-    | Parameter | Type | Description |
-    |---|---|---|
-    | `env` | `jinja2.Environment` | The theme's template environment. |
-    | `config` | `mkdocs.config.Config` | The loaded site configuration. |
-    | `files` | `mkdocs.structure.files.Files` | The site's files. Not used. |
+```
+| Parameter | Type | Description |
+|---|---|---|
+| `env` | `jinja2.Environment` | The theme's template environment. |
+| `config` | `mkdocs.config.Config` | The loaded site configuration. |
+| `files` | `mkdocs.structure.files.Files` | The site's files. Not used. |
+```
 
 ### `class MarkdownJinjaExtension(Extension)`
 
 A Jinja2 extension that adds the `{% md %} ... {% mdend %}` block tag.
 
 `tags = {"md"}`
-:   The tag names this extension handles.
+: The tag names this extension handles.
 
 `__init__(env)`
-:   Reads two globals from `env` and creates a `markdown.Markdown` instance:
+: Reads two globals from `env` and creates a `markdown.Markdown` instance:
 
-    | Global | Default | Passed to `markdown.Markdown` as |
-    |---|---|---|
-    | `mkdocs_markdown_in_template_plugin_markdown_extensions` | `[]` | `extensions` |
-    | `mkdocs_markdown_in_template_plugin_mdx_configs` | `{}` | `extension_configs` |
+```
+| Global | Default | Passed to `markdown.Markdown` as |
+|---|---|---|
+| `mkdocs_markdown_in_template_plugin_markdown_extensions` | `[]` | `extensions` |
+| `mkdocs_markdown_in_template_plugin_mdx_configs` | `{}` | `extension_configs` |
 
-    Stores the instance as `self.markdowner` and on the environment with
-    `env.extend(markdowner=...)`.
+Stores the instance as `self.markdowner` and on the environment with
+`env.extend(markdowner=...)`.
+```
 
 `parse(parser) -> Node | list[Node]`
-:   Called by Jinja2 for each `{% md %}` tag. Parses the body up to
-    `{% mdend %}` and returns a `jinja2.nodes.CallBlock` that calls
-    `_render_markdown` at render time.
+: Called by Jinja2 for each `{% md %}` tag. Parses the body up to
+`{% mdend %}` and returns a `jinja2.nodes.CallBlock` that calls
+`_render_markdown` at render time.
 
 `_render_markdown(caller) -> str`
-:   Calls `caller()` to render the body, dedents it with `_dedent`, resets
-    `self.markdowner`, and returns `self.markdowner.convert(text)`.
+: Calls `caller()` to render the body, dedents it with `_dedent`, resets
+`self.markdowner`, and returns `self.markdowner.convert(text)`.
 
 `_dedent(text) -> str` (static method)
-:   Returns `textwrap.dedent(text.strip("\n"))`: blank lines at both ends are
-    removed, then the common leading whitespace of all lines.
+: Returns `textwrap.dedent(text.strip("\n"))`: blank lines at both ends are
+removed, then the common leading whitespace of all lines.
 
 ## Using the extension without MkDocs
 

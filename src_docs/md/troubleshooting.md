@@ -22,16 +22,17 @@ extension for it. The plugin is not active.
 
 1. Check that `markdown-in-template` is in the `plugins` list of the
    `mkdocs.yml` you are building, and that it does not have `enabled: false`.
-2. Check that the package is installed in the Python environment that runs
+
+1. Check that the package is installed in the Python environment that runs
    `mkdocs`:
 
-    ```bash
-    python -c "import mkdocs_markdown_in_template_plugin"
-    ```
+   ```bash
+   python -c "import mkdocs_markdown_in_template_plugin"
+   ```
 
-    If you build with `uvx` or `pipx`, the package must be added to that
-    tool's environment, for example with
-    `uvx --from mkdocs --with vexy-mkdocs-markdown-in-template mkdocs build`.
+   If you build with `uvx` or `pipx`, the package must be added to that
+   tool's environment, for example with
+   `uvx --from mkdocs --with vexy-mkdocs-markdown-in-template mkdocs build`.
 
 ## "Jinja was looking for the following tags: 'mdend'"
 

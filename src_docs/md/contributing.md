@@ -5,18 +5,18 @@ build the documentation and the package, and make a release.
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `mkdocs_markdown_in_template_plugin/plugin.py` | The plugin and the Jinja2 extension |
-| `mkdocs_markdown_in_template_plugin/__init__.py` | Exposes `__version__` |
-| `tests/test_plugin.py` | Unit tests and a full `mkdocs build` integration test |
-| `src_docs/md/` | Documentation source (this site) |
-| `src_docs/mkdocs.yml` | Documentation configuration |
-| `src_docs/overrides/` | Theme override that uses the plugin |
-| `docs/` | Built documentation, served by GitHub Pages. Do not edit by hand. |
-| `build.sh` | Builds the documentation and the package |
-| `publish.sh` | Tags a release and uploads it to PyPI |
-| `.github/workflows/` | CI, documentation and release workflows |
+| Path                                             | Contents                                                          |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| `mkdocs_markdown_in_template_plugin/plugin.py`   | The plugin and the Jinja2 extension                               |
+| `mkdocs_markdown_in_template_plugin/__init__.py` | Exposes `__version__`                                             |
+| `tests/test_plugin.py`                           | Unit tests and a full `mkdocs build` integration test             |
+| `src_docs/md/`                                   | Documentation source (this site)                                  |
+| `src_docs/mkdocs.yml`                            | Documentation configuration                                       |
+| `src_docs/overrides/`                            | Theme override that uses the plugin                               |
+| `docs/`                                          | Built documentation, served by GitHub Pages. Do not edit by hand. |
+| `build.sh`                                       | Builds the documentation and the package                          |
+| `publish.sh`                                     | Tags a release and uploads it to PyPI                             |
+| `.github/workflows/`                             | CI, documentation and release workflows                           |
 
 ## Set up a development environment
 
@@ -26,31 +26,31 @@ Prerequisites: Git, Python 3.12 or later, and optionally
 1. Clone the repository with its tags. `hatch-vcs` needs the tags to compute
    the version.
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-mkdocs-markdown-in-template
-    cd vexy-mkdocs-markdown-in-template
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-mkdocs-markdown-in-template
+   cd vexy-mkdocs-markdown-in-template
+   ```
 
-2. Install the package in editable mode with the `dev` extra:
+1. Install the package in editable mode with the `dev` extra:
 
-    ```bash
-    pip install -e ".[dev]"
-    ```
+   ```bash
+   pip install -e ".[dev]"
+   ```
 
-    The `dev` extra installs `pytest`, `pytest-cov`, `ruff`, `mypy` and
-    `types-Markdown`.
+   The `dev` extra installs `pytest`, `pytest-cov`, `ruff`, `mypy` and
+   `types-Markdown`.
 
 ## Run the checks
 
 These are the same commands that `.github/workflows/ci.yml` runs.
 
-| Check | Command |
-|---|---|
-| Tests | `pytest -v` |
+| Check               | Command                                                                |
+| ------------------- | ---------------------------------------------------------------------- |
+| Tests               | `pytest -v`                                                            |
 | Tests with coverage | `pytest -v --cov=mkdocs_markdown_in_template_plugin --cov-report=term` |
-| Lint | `ruff check .` |
-| Formatting | `ruff format --check .` |
-| Types | `mypy` |
+| Lint                | `ruff check .`                                                         |
+| Formatting          | `ruff format --check .`                                                |
+| Types               | `mypy`                                                                 |
 
 Without an editable install, run the tests with uv:
 
@@ -83,17 +83,17 @@ template override uses the current plugin code.
 
 1. Build into `docs/`:
 
-    ```bash
-    src_docs/build.sh
-    ```
+   ```bash
+   src_docs/build.sh
+   ```
 
-    The build runs in strict mode, so any warning stops it.
+   The build runs in strict mode, so any warning stops it.
 
-2. Or start a live preview at `http://127.0.0.1:8000`:
+1. Or start a live preview at `http://127.0.0.1:8000`:
 
-    ```bash
-    src_docs/build.sh serve
-    ```
+   ```bash
+   src_docs/build.sh serve
+   ```
 
 Edit the pages in `src_docs/md/`, never the HTML in `docs/`. On every push to
 `main` that changes `src_docs/`, the `Docs` workflow rebuilds `docs/` and
@@ -128,12 +128,14 @@ On a tagged commit with a clean tree, the version equals the tag without the
 Releases go to PyPI as `vexy-mkdocs-markdown-in-template`.
 
 1. Add the changes to `CHANGELOG.md`.
-2. Set a PyPI token for uv, for example in `UV_PUBLISH_TOKEN`.
-3. Run:
 
-    ```bash
-    ./publish.sh
-    ```
+1. Set a PyPI token for uv, for example in `UV_PUBLISH_TOKEN`.
+
+1. Run:
+
+   ```bash
+   ./publish.sh
+   ```
 
 `publish.sh` runs `uvx gitnextver`, which commits pending changes, creates the
 next `vX.Y.Z` tag and pushes it. The script then checks that `HEAD` carries a
